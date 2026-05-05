@@ -1,6 +1,6 @@
 <?php
 
-namespace Fico7489\Laravel\Pivot\Tests;
+namespace Cheesegrits\Laravel\PivotEvents\Tests;
 
 class ServiceProvider extends \Illuminate\Support\ServiceProvider
 {

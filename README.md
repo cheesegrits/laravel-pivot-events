@@ -1,32 +1,29 @@
-# Laravel Pivot
+# Laravel Pivot Events
 
 This package introduces new eloquent events for sync(), attach(), detach() or updateExistingPivot() methods on  BelongsToMany relation.
 
+This package is based on the [laravel-pivot](https://github.com/fico7489/laravel-pivot) package by Filip Horvat.  The original package is abandoned and does not work with Laravel 13.
+
 ## Laravel Problems
 
-In Laravel events are not dispatched when BelongsToMany relation (pivot table) is updated with sync(), attach(), detach() or updateExistingPivot() methods, but this package will help with that.
+In Laravel events are not dispatched when a BelongsToMany relation (pivot table) is updated with sync(), attach(), detach() or updateExistingPivot() methods, but this package will help with that.
 
 ## Version Compatibility
 
-| Laravel Version | Package Tag | Supported | Development Branch
-|-----------------|-------------|-----------| -----------|
-| >= 5.5.0 | 3.* | yes | master
-| < 5.5.0 | - | no | -
-
-* you still can use inactive branches for laravel 5.4.x or older
+Compatible with Laravel 11.0 or higher.
 
 ## Install
 
 1.Install package with composer
 ```
-composer require fico7489/laravel-pivot
+composer require cheesegrits/laravel-pivot-events
 ```
 With this statement, a composer will install highest available package version for your current laravel version.
 
-2.Use Fico7489\Laravel\Pivot\Traits\PivotEventTrait trait in your base model or only in particular models.
+2.Use Cheesegrits\Laravel\PivotEvents\Traits\PivotEventTrait trait in your base model or only in particular models.
 
 ```php
-use Fico7489\Laravel\Pivot\Traits\PivotEventTrait;
+use Cheesegrits\Laravel\PivotEvents\Traits\PivotEventTrait;
 use Illuminate\Database\Eloquent\Model;
 
 abstract class BaseModel extends Model
@@ -39,8 +36,6 @@ and that's it, enjoy.
 
 ## New eloquent events
 
-You can check all eloquent events here:  https://laravel.com/docs/5.5/eloquent#events) 
-
 New events are :
 
 ```
@@ -49,40 +44,68 @@ pivotDetaching, pivotDetached,
 pivotUpdating, pivotUpdated
 ```
 
-The best way to catch events is with this model functions: 
+The best way to catch events is with a model observer: 
 
 ```php
-public static function boot()
+use App\Models\YourModel;
+
+class YourModelObserver
 {
-    parent::boot();
+    public function saving(User $user)
+    {
+        //this is how we catch pivot events
+    }
+    
+    public function pivotAttaching(function (YourModel $model, string $relationName, array $pivotIds, array $pivotIdsAttributes) {
+        //
+    });
+    
+    public function pivotAttached(function (YourModel $model, string $relationName, string $pivotIds, string $pivotIdsAttributes) {
+        //
+    });
+    
+    public function pivotDetaching(function (YourModel $model, string $relationName, string $pivotIds) {
+        //
+    });
 
-    static::pivotAttaching(function ($model, $relationName, $pivotIds, $pivotIdsAttributes) {
+    public function pivotDetached(function (YourModel $model, string $relationName, string $pivotIds) {
         //
     });
     
-    static::pivotAttached(function ($model, $relationName, $pivotIds, $pivotIdsAttributes) {
+    public function pivotUpdating(function (YourModel $model, string $relationName, string $pivotIds, string $pivotIdsAttributes) {
         //
     });
     
-    static::pivotDetaching(function ($model, $relationName, $pivotIds) {
-        //
-    });
-
-    static::pivotDetached(function ($model, $relationName, $pivotIds) {
+    public function pivotUpdated(function (YourModel $model, string $relationName, string $pivotIds, string $pivotIdsAttributes) {
         //
     });
     
-    static::pivotUpdating(function ($model, $relationName, $pivotIds, $pivotIdsAttributes) {
-        //
-    });
-    
-    static::pivotUpdated(function ($model, $relationName, $pivotIds, $pivotIdsAttributes) {
-        //
-    });
-    
-    static::updating(function ($model) {
+    public function updating(function (YourModel $model) {
         //this is how we catch standard eloquent events
     });
+}
+```
+
+Or with a boot method:
+
+```php
+use Cheesegrits\Laravel\PivotEvents\Traits\PivotEventTrait;
+use Illuminate\Database\Eloquent\Model;
+
+class YourModel extends Model
+{
+    use PivotEventTrait;
+    
+    public static function boot()
+    {
+        parent::boot();
+    
+        static::pivotAttaching(function (YourModel $model, string $relationName, array $pivotIds, array $pivotIdsAttributes) {
+            //
+        });
+        
+        // etc.
+    }
 }
 ```
 
@@ -94,7 +117,7 @@ You can also see those events here:
 });
 ```
 
-## Suported relations
+## Supported relations
 
 **BelongsToMany**  and **MorphToMany**  
 
@@ -133,41 +156,47 @@ We have two models :
 class User extends Model
 {
     use PivotEventTrait;
-    ....
+    // ...
     
     public function roles()
     {
         return $this->belongsToMany(Role::class);
     }
     
-    static::pivotAttached(function ($model, $relationName, $pivotIds, $pivotIdsAttributes) {
-        echo 'pivotAttached';
-        echo get_class($model);
-        echo $relationName;
-        print_r($pivotIds);
-        print_r($pivotIdsAttributes);
-    });
-    
-    static::pivotUpdated(function ($model, $relationName, $pivotIds, $pivotIdsAttributes) {
-        echo 'pivotUpdated';
-        echo get_class($model);
-        echo $relationName;
-        print_r($pivotIds);
-        print_r($pivotIdsAttributes);
-    });
-    
-    static::pivotDetached(function ($model, $relationName, $pivotIds) {
-        echo 'pivotDetached';
-        echo get_class($model);
-        echo $relationName;
-        print_r($pivotIds);
-    });
+    public static function boot()
+    {
+        parent::boot();
+        
+        static::pivotAttached(function ($model, $relationName, $pivotIds, $pivotIdsAttributes) {
+            echo 'pivotAttached';
+            echo get_class($model);
+            echo $relationName;
+            print_r($pivotIds);
+            print_r($pivotIdsAttributes);
+        });
+        
+        static::pivotUpdated(function ($model, $relationName, $pivotIds, $pivotIdsAttributes) {
+            echo 'pivotUpdated';
+            echo get_class($model);
+            echo $relationName;
+            print_r($pivotIds);
+            print_r($pivotIdsAttributes);
+        });
+        
+        static::pivotDetached(function ($model, $relationName, $pivotIds) {
+            echo 'pivotDetached';
+            echo get_class($model);
+            echo $relationName;
+            print_r($pivotIds);
+        });
+    }
 ```
 
 ```php
 class Role extends Model
 {
-    ....
+    // ...
+}
 ```
 
 ### Attaching 
@@ -175,6 +204,7 @@ class Role extends Model
 For attach() or detach() one event is dispatched for both pivot ids.
 
 #### Attaching with int
+
 Running this code 
 ```php
 $user = User::first();
@@ -220,7 +250,6 @@ roles
 [1]
 [1 => []]
 ```
-
 
 #### Attaching with collection
 Running this code 

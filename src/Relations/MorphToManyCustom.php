@@ -1,8 +1,8 @@
 <?php
 
-namespace Fico7489\Laravel\Pivot\Relations;
+namespace Cheesegrits\Laravel\PivotEvents\Relations;
 
-use Fico7489\Laravel\Pivot\Traits\FiresPivotEventsTrait;
+use Cheesegrits\Laravel\PivotEvents\Traits\FiresPivotEventsTrait;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class MorphToManyCustom extends MorphToMany

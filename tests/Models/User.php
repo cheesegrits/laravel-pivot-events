@@ -1,8 +1,8 @@
 <?php
 
-namespace Fico7489\Laravel\Pivot\Tests\Models;
+namespace Cheesegrits\Laravel\PivotEvents\Tests\Models;
 
-use Fico7489\Laravel\Pivot\Traits\PivotEventTrait;
+use Cheesegrits\Laravel\PivotEvents\Traits\PivotEventTrait;
 
 class User extends BaseModel
 {

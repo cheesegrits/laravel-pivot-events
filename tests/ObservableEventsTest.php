@@ -1,8 +1,8 @@
 <?php
 
-namespace Fico7489\Laravel\Pivot\Tests;
+namespace Cheesegrits\Laravel\PivotEvents\Tests;
 
-use Fico7489\Laravel\Pivot\Tests\Models\User;
+use Cheesegrits\Laravel\PivotEvents\Tests\Models\User;
 
 class ObservableEventsTest extends TestCase
 {

@@ -1,9 +1,9 @@
 <?php
 
-namespace Fico7489\Laravel\Pivot\Traits;
+namespace Cheesegrits\Laravel\PivotEvents\Traits;
 
-use Fico7489\Laravel\Pivot\Relations\BelongsToManyCustom;
-use Fico7489\Laravel\Pivot\Relations\MorphToManyCustom;
+use Cheesegrits\Laravel\PivotEvents\Relations\BelongsToManyCustom;
+use Cheesegrits\Laravel\PivotEvents\Relations\MorphToManyCustom;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 

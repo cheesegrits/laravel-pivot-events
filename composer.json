@@ -1,5 +1,5 @@
 {
-    "name": "fico7489/laravel-pivot",
+    "name": "cheesegrits/laravel-pivot-events",
     "description": "This package introduces new eloquent events for sync(), attach(), detach() or updateExistingPivot() methods on BelongsToMany relation.",
     "keywords": [
         "laravel BelongsToMany events",
@@ -8,10 +8,10 @@
         "laravel sync events",
         "eloquent events"
     ],
-    "homepage": "https://github.com/fico7489/laravel-pivot",
+    "homepage": "https://github.com/cheesegrits/laravel-pivot-events",
     "support": {
-        "issues": "https://github.com/fico7489/laravel-pivot/issues",
-        "source": "https://github.com/fico7489/laravel-pivot"
+        "issues": "https://github.com/cheesegrits/laravel-pivot-events/issues",
+        "source": "https://github.com/cheesegrits/laravel-pivot-events"
     },
     "license": "MIT",
     "authors": [
@@ -20,10 +20,16 @@
             "email": "filip.horvat@am2studio.hr",
             "homepage": "http://am2studio.hr",
             "role": "Developer"
+        },
+        {
+            "name": "Hugh Messenger",
+            "email": "hugh.messenger@gmail.com",
+            "homepage": "https://github.com/cheesegrits",
+            "role": "Developer"
         }
     ],
     "require": {
-        "illuminate/database": "5.5.*|6.*|7.*|8.*|9.*|10.*|11.*|12.*"
+        "illuminate/database": "^11.0|^12.0|^13.0"
     },
     "require-dev": {
         "orchestra/testbench": "*",
@@ -31,12 +37,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Fico7489\\Laravel\\Pivot\\": "src"
+            "Cheesegrits\\Laravel\\PivotEvents\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Fico7489\\Laravel\\Pivot\\Tests\\": "tests/"
+            "Cheesegrits\\Laravel\\PivotEvents\\Tests\\": "tests/"
         }
     },
     "minimum-stability": "dev",

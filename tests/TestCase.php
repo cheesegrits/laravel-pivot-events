@@ -1,13 +1,13 @@
 <?php
 
-namespace Fico7489\Laravel\Pivot\Tests;
+namespace Cheesegrits\Laravel\PivotEvents\Tests;
 
-use Fico7489\Laravel\Pivot\Tests\Models\Post;
-use Fico7489\Laravel\Pivot\Tests\Models\Role;
-use Fico7489\Laravel\Pivot\Tests\Models\Seller;
-use Fico7489\Laravel\Pivot\Tests\Models\Tag;
-use Fico7489\Laravel\Pivot\Tests\Models\User;
-use Fico7489\Laravel\Pivot\Tests\Models\Video;
+use Cheesegrits\Laravel\PivotEvents\Tests\Models\Post;
+use Cheesegrits\Laravel\PivotEvents\Tests\Models\Role;
+use Cheesegrits\Laravel\PivotEvents\Tests\Models\Seller;
+use Cheesegrits\Laravel\PivotEvents\Tests\Models\Tag;
+use Cheesegrits\Laravel\PivotEvents\Tests\Models\User;
+use Cheesegrits\Laravel\PivotEvents\Tests\Models\Video;
 
 abstract class TestCase extends \Orchestra\Testbench\TestCase
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Fico7489\Laravel\Pivot\Traits;
+namespace Cheesegrits\Laravel\PivotEvents\Traits;
 
 trait PivotEventTrait
 {
